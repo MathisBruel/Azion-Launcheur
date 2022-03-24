@@ -1,0 +1,58 @@
+plugins {
+    id 'idea'
+    id 'java'
+    id 'application'
+}
+
+group 'fr.azion.Mathis_Bruel'
+version '1.2.0'
+
+repositories {
+    mavenCentral()
+    maven {
+        url = 'https://jitpack.io/'
+        name = 'JitPack'
+    }
+    maven {
+        url 'https://litarvan.github.io/maven'
+    }
+
+    maven { url 'https://oss.sonatype.org/content/repositories/snapshots/' }
+}
+
+dependencies {
+
+    implementation 'fr.litarvan:openauth:1+'
+    //implementation 'de.jensd:fontawesomefx:8.9'
+
+    implementation fileTree(dir: "libs", include: "*.jar")
+
+    implementation 'fr.flowarg:flowupdater:1.4.4'
+    implementation 'fr.flowarg:flowupdater-curseforgeplugin:2+'
+    implementation 'fr.flowarg:flowupdater-optifineplugin:2+'
+    implementation 'fr.flowarg:openlauncherlib:3+'
+
+    implementation 'com.github.goxr3plus:FX-BorderlessScene:4+'
+    implementation 'com.github.oshi:oshi-core:5+'
+    implementation 'org.apache.xmlgraphics:batik-transcoder:1.13'
+    implementation 'com.azuriom:azauth:1.0-SNAPSHOT'
+    implementation 'com.github.Vatuu:discord-rpc:1.6.2'
+}
+
+application {
+    getMainClass().set('fr.pladrinset.mathisbruel.launcher.Main')
+}
+
+compileJava {
+    options.encoding = "UTF-8"
+}
+
+jar {
+    manifest.attributes.put('Main-Class', 'fr.pladrinset.mathisbruel.launcher.Main')
+
+    from {
+        configurations.compileClasspath.collect {
+            it.isDirectory() ? it : zipTree(it)
+        }
+    }
+}

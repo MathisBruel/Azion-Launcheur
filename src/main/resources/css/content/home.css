@@ -1,0 +1,58 @@
+.box-pane {
+    -fx-background-color: #eee;
+}
+.set-icon-charg {
+    -fx-background-image: url("/images/charg.gif");
+    -fx-background-position: centre centre;
+    -fx-background-repeat: stretch;
+}
+.play-btn {
+    -fx-background-radius: 10px;
+    -fx-min-height: 60px;
+    -fx-max-height: 60px;
+    -fx-max-width: 200px;
+    -fx-font-size: 20px;
+    -fx-text-fill: #F5F5F5;
+    -fx-background-color: #85AE51;
+}
+
+.discord-btn {
+    -fx-min-height: 30px;
+    -fx-max-height: 30px;
+    -fx-max-width: 30px;
+    -fx-font-size: 20px;
+    -fx-background-color: transparent;
+}
+
+.play-icon {
+    -fx-fill: white;
+}
+
+.play-btn:hover {
+    -fx-background-color: #98BB6D;
+}
+
+.download-progress {
+    -fx-max-width: 1000;
+    -fx-pref-width: 1000;
+    -fx-min-width: 100;
+    -fx-min-height: 10px;
+    -fx-max-height: 10px;
+}
+
+.download-progress > .bar {
+    -fx-background-color: #85AE51;
+    -fx-background-insets: 0;
+    -fx-background-radius: 30px;
+}
+
+.download-progress > .track {
+    -fx-background-color: white;
+    -fx-background-insets: 0;
+    -fx-background-radius: 30px;
+}
+
+.download-status {
+    -fx-text-alignment: center;
+    -fx-text-fill: rgb(10, 12, 12);
+}
